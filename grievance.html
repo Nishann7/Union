@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Grievance</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+<div class="logo">Prabhu Trade Union</div>
+</header>
+
+<section class="hero" style="height:40vh;">
+<h1>Submit Grievance</h1>
+</section>
+
+<section class="stats">
+
+<div class="card" style="grid-column:span 3;">
+
+<input id="gname" placeholder="Your Name"><br><br>
+
+<input id="gsub" placeholder="Subject"><br><br>
+
+<textarea id="gdesc" placeholder="Describe your issue"></textarea><br><br>
+
+<button class="btn" onclick="submitGrievance()">
+Submit
+</button>
+
+</div>
+
+</section>
+
+<section class="stats">
+<div class="card" style="grid-column:span 3;">
+<h2>Submitted Grievances</h2>
+<div id="list"></div>
+</div>
+</section>
+
+<script src="js/main.js"></script>
+</body>
+</html>

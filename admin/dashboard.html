@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+<div class="logo">Admin Panel</div>
+
+<nav>
+<ul>
+<li><a href="dashboard.html">Dashboard</a></li>
+<li><a href="notices.html">Notices</a></li>
+<li><a href="events.html">Events</a></li>
+<li><a href="grievances.html">Grievances</a></li>
+</ul>
+</nav>
+
+</header>
+
+<section class="stats">
+
+<div class="card">
+<h2 id="memCount">0</h2>
+<p>Members</p>
+</div>
+
+<div class="card">
+<h2 id="noticeCount">0</h2>
+<p>Notices</p>
+</div>
+
+<div class="card">
+<h2 id="eventCount">0</h2>
+<p>Events</p>
+</div>
+
+</section>
+
+<script>
+let g = JSON.parse(localStorage.getItem("grievances") || "[]");
+
+document.getElementById("noticeCount").innerText = 3;
+document.getElementById("eventCount").innerText = 3;
+document.getElementById("memCount").innerText = 500;
+</script>
+
+</body>
+</html>

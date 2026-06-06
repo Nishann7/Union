@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Grievances</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+<div class="logo">Grievances</div>
+</header>
+
+<section class="stats">
+
+<div class="card" style="grid-column:span 3;">
+<h2>All Complaints</h2>
+<div id="list"></div>
+</div>
+
+</section>
+
+<script>
+
+function show(){
+
+let data = JSON.parse(localStorage.getItem("grievances") || "[]");
+
+let list = document.getElementById("list");
+
+list.innerHTML = "";
+
+data.forEach((g)=>{
+
+list.innerHTML += `
+<div class="card">
+<h3>${g.sub}</h3>
+<p><b>${g.name}</b></p>
+<p>${g.desc}</p>
+</div>
+`;
+
+});
+
+}
+
+show();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Manage Notices</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+<div class="logo">Manage Notices</div>
+</header>
+
+<section class="stats">
+
+<div class="card" style="grid-column:span 3;">
+
+<input id="title" placeholder="Notice Title"><br><br>
+<textarea id="desc" placeholder="Notice Description"></textarea><br><br>
+
+<button class="btn" onclick="addNotice()">Add Notice</button>
+
+</div>
+
+</section>
+
+<section class="stats">
+<div class="card" style="grid-column:span 3;">
+<h2>All Notices</h2>
+<div id="list"></div>
+</div>
+</section>
+
+<script>
+
+function addNotice(){
+
+let t = document.getElementById("title").value;
+let d = document.getElementById("desc").value;
+
+let data = JSON.parse(localStorage.getItem("notices") || "[]");
+
+data.push({t,d});
+
+localStorage.setItem("notices", JSON.stringify(data));
+
+show();
+}
+
+function show(){
+
+let list = document.getElementById("list");
+
+let data = JSON.parse(localStorage.getItem("notices") || "[]");
+
+list.innerHTML = "";
+
+data.forEach((n,i)=>{
+
+list.innerHTML += `
+<div class="card">
+<h3>${n.t}</h3>
+<p>${n.d}</p>
+<button onclick="del(${i})">Delete</button>
+</div>
+`;
+
+});
+
+}
+
+function del(i){
+
+let data = JSON.parse(localStorage.getItem("notices"));
+
+data.splice(i,1);
+
+localStorage.setItem("notices", JSON.stringify(data));
+
+show();
+
+}
+
+show();
+
+</script>
+
+</body>
+</html>
